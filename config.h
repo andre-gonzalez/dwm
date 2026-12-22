@@ -199,7 +199,6 @@ static const Rule rules[] = {
      * rule uses monitor -1; there is never a monitor 1 to target. */
     //           class          instance             title  wintype   tags mask isfloating  monitor  iscentered
     {                 NULL,             NULL,       "pessoal",  NULL,    1 << 0,    0,          -1 },
-    {        "qutebrowser",    "qutebrowser",            NULL,  NULL,    1 << 0,    0,          -1 },
     {              "slack",             NULL,            NULL,  NULL,    1 << 1,    0,          -1 },
     {                 NULL,             NULL,      "terminal",  NULL,    1 << 2,    0,          -1 },
     {                 NULL,             NULL,   "LibreOffice",  NULL,    1 << 2,    0,          -1 },
@@ -218,7 +217,6 @@ static const Rule rules[] = {
     {                 NULL,             NULL,          "call",  NULL,    1 << 5,    0,          -1 },
     {                 NULL, "DesktopEditors",            NULL,  NULL,    1 << 5,    0,          -1 },
     {                 NULL,             NULL,    "Portmaster",  NULL,    1 << 5,    0,          -1 },
-    {        "qutebrowser",           "call",            NULL,  NULL,    1 << 5,    0,          -1 },
     {            "firefox",             NULL,            NULL,  NULL,    1 << 5,    0,          -1 },
     {                 NULL,             NULL,"meet.google.com_/", NULL,   1 << 5,    0,          -1 },
     {                 NULL,             NULL,   "Google Meet",  NULL,    1 << 5,    0,          -1 },
