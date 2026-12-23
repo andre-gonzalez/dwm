@@ -236,7 +236,9 @@ static const Rule rules[] = {
     {     "AWS VPN Client",             NULL,            NULL,  NULL,    1 << 8,    0,          -1 },
     /* Only the dashboard; permission popups share the class and open on the current tag. */
     {      "opensnitch-ui",             NULL, "OpenSnitch Network Statistics",  NULL,    1 << 8,    0,          -1 },
-    {                 NULL,             NULL,     "Bitwarden",  NULL,    1 << 8,    0,          -1 },
+    /* The desktop app. An SSH request waits only 60 seconds for an answer, so the
+     * window opens on the current tag, and a request moves it there again. */
+    RULE(.class = "bitwarden", .isfloating = 1, .iscentered = 1, .showonrequest = 1)
     {                 NULL,             NULL,      "Extension: (Bitwarden Password Manager) - Bitwarden — Zen Browser",  NULL,    1 << 8,    0,          -1 },
     /* ~/.scripts/neovim-anywhere.sh: scratch nvim buffer, floats centered on the
      * current tag (tags mask 0 = wherever you are). Keep last: applyrules lets the

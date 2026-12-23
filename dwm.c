@@ -194,6 +194,7 @@ struct Client {
 	int bw, oldbw;
 	unsigned int tags;
 	int isfixed, isfloating, iscentered, isurgent, neverfocus, oldstate, isfullscreen;
+	int showonrequest;
 	Client *next;
 	Client *snext;
 	Monitor *mon;
@@ -249,6 +250,7 @@ typedef struct {
 	int isfloating;
 	int monitor;
 	int iscentered;
+	int showonrequest;
 } Rule;
 
 #define RULE(...) { .monitor = -1, __VA_ARGS__ },
@@ -427,6 +429,7 @@ applyrules(Client *c)
 	/* rule matching */
 	c->isfloating = 0;
 	c->iscentered = 0;
+	c->showonrequest = 0;
 	c->tags = 0;
 	XGetClassHint(dpy, c->win, &ch);
 	class    = ch.res_class ? ch.res_class : broken;
@@ -443,6 +446,7 @@ applyrules(Client *c)
 		{
 			c->isfloating = r->isfloating;
 			c->iscentered = r->iscentered;
+			c->showonrequest = r->showonrequest;
 			c->tags |= r->tags;
 			for (m = mons; m && m->num != r->monitor; m = m->next);
 			if (m)
@@ -706,7 +710,9 @@ clientmessage(XEvent *e)
 			)));
 		}
 	} else if (cme->message_type == netatom[NetActiveWindow]) {
-		if (c != selmon->sel && !c->isurgent)
+		if (c != selmon->sel && c->showonrequest)
+			showonrequest(c);
+		else if (c != selmon->sel && !c->isurgent)
 			seturgent(c, 1);
 	}
 }
