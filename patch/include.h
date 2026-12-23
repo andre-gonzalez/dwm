@@ -19,6 +19,7 @@
 #include "ultrawide.h"
 #include "vanitygaps.h"
 #include "warp.h"
+#include "showonrequest.h"
 /* Layouts */
 #include "layout_centeredmaster.h"
 #include "layout_monocle.h"

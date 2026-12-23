@@ -15,6 +15,8 @@
   - tagallmon
   - togglefullscreen
   - warp
+  - showonrequest (my own): a rule option that moves a window to the current tag
+    when its app asks for attention. The window does not take the keyboard.
   - BAR_STATUSCMD_PATCH
   - BAR_DWMBLOCKS_PATCH
 
